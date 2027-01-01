@@ -143,6 +143,7 @@ public:
     void Stop() override;
     void Finalize() override;
     void AppendBuffer(AudioCore::Sink::SinkBuffer&, std::span<s16>) override;
+    bool IsReady() const override { return Healthy(); }
     bool Healthy() const { return !failed; }
 private:
     int handle = -1;
